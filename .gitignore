@@ -1,0 +1,5 @@
+.env
+.fpdf
+.vpdf/
+new_pdf.ipynb
+example.pdf
