@@ -8,7 +8,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
-API_KEY = os.environ.get("API_KEY")
+API_KEY = os.environ.get("API_KEY", "").strip()
 
 app = FastAPI(title="PDF Generator Service")
 
@@ -22,7 +22,7 @@ def health():
 
 @app.post("/generate")
 def generate(doc: Doc, x_api_key: str = Header(None)):
-    if x_api_key != API_KEY:
+    if not API_KEY or not x_api_key or x_api_key.strip() != API_KEY:
         raise HTTPException(status_code=401, detail="Invalid API key")
 
     pdf = FPDF()
